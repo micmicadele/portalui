@@ -1,0 +1,122 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+.epr-emoji-img {
+  display: inline-block !important;
+}
+
+body {
+  padding: 0;
+  margin: 0;
+  /* font-family: "Lato", sans-serif;
+   */
+  /* font-family: "Inter", sans-serif;
+   */
+  /* font-family: "Montserrat", sans-serif;
+   */
+  font-family: "Noto Sans", sans-serif;
+  box-sizing: border-box;
+}
+.helper {
+  --reactour-accent: #5cb7b7;
+  line-height: 1.3;
+  color: #2d2323;
+}
+
+@layer components {
+  .text-accent {
+    @apply text-green-500;
+  }
+  .text-gray {
+    @apply text-gray-200;
+  }
+  .bg-primary {
+    @apply bg-white;
+  }
+  .bg-accent {
+    @apply bg-green-500;
+  }
+  .bg-accent-light {
+    @apply bg-green-100;
+  }
+
+  /* Dark Mode Variables */
+  .text-dark {
+    @apply text-[#dcdbdb];
+  }
+  .bg-dark {
+    /* @apply bg-[#333333]; */
+    @apply bg-black;
+  }
+
+  .bg-dark-light {
+    @apply bg-[#212121d0];
+  }
+
+  .bg-dark-lighter {
+    @apply bg-[#2c2c2c];
+  }
+
+  .border-dark {
+    @apply border-[#f7f7f723];
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-accent text-white rounded-full enabled:hover:bg-green-700 enabled:duration-150 disabled:opacity-60 disabled:hover:bg-none;
+  }
+
+  .btn {
+    @apply w-[30px] h-[30px] transition-all rounded-full text-sm flex justify-center items-center;
+  }
+
+  /* Forms */
+
+  .form-input {
+    @apply border rounded-md p-2 outline-none  disabled:text-black/70 focus:outline focus:outline-green-500 focus:border-none duration-150 dark:bg-gray-700 dark:border-gray-700 dark:focus:outline-green-300;
+  }
+
+  .form-label {
+    @apply text-black/60 dark:text-dark dark:text-opacity-50 mb-1;
+  }
+
+  .form-group {
+    @apply flex flex-col flex-1;
+  }
+
+  .form-input-error {
+    @apply border-red-500 focus:outline focus:outline-red-500 focus:border-none duration-150;
+  }
+
+  /* Printings */
+  .table-header {
+    @apply uppercase px-1 py-2 font-bold border-b-2 border-black bg-zinc-300;
+  }
+
+  .td-flex {
+    @apply justify-between flex items-center border-b border-black leading-none py-[1px];
+  }
+
+  .td-indent {
+    @apply indent-2;
+  }
+
+  @page {
+    margin: 2.5rem 10px;
+  }
+  body {
+    @apply m-0;
+  }
+  .printable-content {
+    @apply page-break-before-always my-10;
+  }
+}

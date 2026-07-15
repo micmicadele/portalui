@@ -1,0 +1,93 @@
+import Modal from "@components/ui/Modal";
+import { useAddOblApprovalMutation } from "@pages/Notification/services/notificationSlice";
+import React, { useEffect } from "react";
+import { useSelector } from "react-redux";
+import { toast } from "react-toastify";
+import Row from "./row";
+
+const ModalObl = ({ open, setOpen, data }) => {
+  const { user } = useSelector((state) => state.user);
+  const [addUtApproval, { isError, isSuccess, error, data: dataApproval }] =
+    useAddOblApprovalMutation();
+
+  useEffect(() => {
+    if (isError) {
+      // toast.error(`${error}`);
+      console.error(error);
+    }
+    if (dataApproval?.status == 201) {
+      toast.success(`${dataApproval?.message}`);
+    }
+  }, [dataApproval, error, isError]);
+
+  const testHandle = () => {
+    const checkboxes = document.querySelectorAll(".test");
+    const arrayCheckboxes = Array.from(checkboxes).filter(
+      (x) => x.checked && x
+    );
+
+    const data = arrayCheckboxes.map((x) => ({
+      recordNo: +x.parentNode.parentNode.getAttribute("data-recordno"),
+      status: x.value,
+    }));
+
+    const formData = new FormData();
+    data.forEach((x) => {
+      formData.append(`data[]`, JSON.stringify(x));
+    });
+    formData.append("approver_id", user?.EmpID);
+
+    addUtApproval(formData);
+  };
+
+  return (
+    <Modal open={open} onClose={setOpen}>
+      <div className=" bg-white max-w-[1100px] rounded-md">
+        <div className="flex border-b p-4 justify-between">
+          <h2>List Of Undertime Application</h2>
+          <div>X</div>
+        </div>
+
+        <div className="relative overflow-x-auto  sm:rounded-lg p-4">
+          <table className="w-full text-sm text-left text-gray-500 dark:text-gray-400 ">
+            <thead className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+              <tr>
+                <th scope="col" className="px-4 py-3">
+                  Date Filed
+                </th>
+                <th scope="col" className="px-4 py-3 ">
+                  Branch
+                </th>
+                <th scope="col" className="px-4 py-3">
+                  Name
+                </th>
+                <th scope="col" className="px-4 py-3">
+                  Reason
+                </th>
+                <th scope="col" className="px-4 py-3">
+                  UT Time
+                </th>
+                <th scope="col" className="px-4 py-3">
+                  Action
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {data?.map((x, index) => (
+                <Row {...x} key={index} />
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="px-4 flex justify-end mb-3">
+          <button className="btn-primary px-4 py-2" onClick={testHandle}>
+            Update
+          </button>
+        </div>
+      </div>
+    </Modal>
+  );
+};
+
+export default ModalObl;
