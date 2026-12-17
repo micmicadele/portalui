@@ -11,7 +11,7 @@ const TimeLogs = ({ time }) => {
     isLoading: fetchingLogs,
     isError: errorFetching,
     error: errorLogs,
-  } = useGetTodaysLogsQuery(user?.EmpID);
+  } = useGetTodaysLogsQuery(user?.EmpID, { skip: !user?.EmpID });
 
   if (!fetchingLogs) {
     return <Logs logs={logs} time={time} />;

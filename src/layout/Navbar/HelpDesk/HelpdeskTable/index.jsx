@@ -38,7 +38,7 @@ const HelpdeskTable = ({ status, row, filterText, handleAction }) => {
 
   useEffect(() => {
     const timeout = setTimeout(() => {
-      setRows(row);
+      setRows(Array.isArray(row) ? row : []);
       setPending(false);
     }, 500);
 

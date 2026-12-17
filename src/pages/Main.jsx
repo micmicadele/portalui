@@ -20,7 +20,7 @@ import { NotificationContextProvider } from "./Notification/context/Notification
 const Main = () => {
   const { darkMode } = useSelector((state) => state.ui);
   const { user } = useSelector((state) => state.user);
-  const { data, isLoading } = useGetOnBoardingQuery(user?.EmpID);
+  const { data, isLoading } = useGetOnBoardingQuery(user?.EmpID, { skip: !user?.EmpID });
   const [updateOnBoarding] = usePostOnBoardingMutation();
 
   const {

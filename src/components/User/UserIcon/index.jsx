@@ -26,7 +26,7 @@ const UserIcon = ({ employeeId, size = "", onClick }) => {
       setUserImageSrc(defaultIcon);
     }
 
-    checkImage();
+    if (employeeId && employeeId !== "undefined") checkImage();
 
     return () => {};
   }, [employeeId]);

@@ -5,8 +5,13 @@ import Pusher from "pusher-js";
 let pusherInstance = null;
 
 const getPusherInstance = () => {
+  const key = import.meta.env.VITE_PUSHER_KEY;
+  // No Pusher key configured: skip real-time updates instead of
+  // retrying a broken connection forever.
+  if (!key || !String(key).trim()) return null;
+
   if (!pusherInstance) {
-    pusherInstance = new Pusher(import.meta.env.VITE_PUSHER_KEY, {
+    pusherInstance = new Pusher(String(key).trim(), {
       cluster: import.meta.env.VITE_PUSHER_CLUSTER,
     });
   }
@@ -46,8 +51,7 @@ export const usePusher = (
       }
 
       if (!pusherRef.current) {
-        console.error("Pusher instance not initialized");
-        return;
+        return; // Pusher disabled (no key configured)
       }
 
       // Unsubscribe from previous channel if exists
@@ -90,8 +94,7 @@ export const usePusher = (
       }
 
       if (!pusherRef.current) {
-        console.error("Pusher instance not initialized");
-        return;
+        return; // Pusher disabled (no key configured)
       }
 
       pusherRef.current.unsubscribe(channel);

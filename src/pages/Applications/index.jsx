@@ -21,7 +21,7 @@ const Applications = () => {
   } = useTour();
   const { applicationSteps } = getStep(handleCloseTour);
   const { user } = useSelector((state) => state.user);
-  const { data, isLoading } = useGetOnBoardingQuery(user?.EmpID);
+  const { data, isLoading } = useGetOnBoardingQuery(user?.EmpID, { skip: !user?.EmpID });
   const [updateOnBoarding] = usePostOnBoardingMutation();
   const handleFinishedTour = () => {
     const formData = {
