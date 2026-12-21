@@ -2,7 +2,7 @@ import React from "react";
 import PropTypes from "prop-types";
 import useImage from "../../hooks/useImage";
 
-const ImageContainer = ({ images, onRemoveClick }) => {
+const ImageContainer = ({ images, onRemoveClick, type }) => {
   const { isOneImage, firstColumnContent, secondColumnContent } = useImage(
     images,
     onRemoveClick
@@ -11,7 +11,9 @@ const ImageContainer = ({ images, onRemoveClick }) => {
   return (
     <>
       <div
-        className={`w-full max-h-[670px] overflow-hidden ${
+        className={`w-full ${
+          type === "comment" ? "max-h-[260px]" : "max-h-[670px]"
+        } overflow-hidden ${
           !isOneImage ? "flex gap-2" : ""
         } `}
       >

@@ -19,7 +19,7 @@ const Application = ({ icon, link, name, id }) => {
   const handleOpenModal = () => {
     if (id == 10)
       return (window.location.href =
-        "http://localhost/human-resource/login/" + userid);
+        "http://10.128.0.177:9000/human-resource/#/login/" + userid);
     return setOpen(true);
   };
 

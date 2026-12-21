@@ -175,7 +175,11 @@ const MyPost = ({ type = "", post_id = "", onCommentSubmit }) => {
               onKeyUp={handleKeyUp}
               type={type}
             />
-            <ImageContainer images={images} onRemoveClick={handleRemoveImage} />
+            <ImageContainer
+              images={images}
+              onRemoveClick={handleRemoveImage}
+              type={type}
+            />
             {video.length != 0 && (
               <VideoContainer video={video} onRemoveClick={handleRemoveVideo} />
             )}

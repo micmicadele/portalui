@@ -100,11 +100,11 @@ const Navbar = () => {
         <DashboardOutlinedIcon className="text-2xl cursor-pointer -mb-[2px]" />
       ),
     },
-    {
-      link: "/eterna",
-      label: "Ask Eterna",
-      icon: <InfoOutlined className="text-2xl cursor-pointer -mb-[2px]" />,
-    },
+    // {
+    //  link: "/eterna",
+    //  label: "Ask Eterna",
+    //  icon: <InfoOutlined className="text-2xl cursor-pointer -mb-[2px]" />,
+    // },
   ];
 
   const Navlists = data.map((x, i) => {

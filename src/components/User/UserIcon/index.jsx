@@ -6,7 +6,7 @@ const UserIcon = ({ employeeId, size = "", onClick }) => {
   const [userImageSrc, setUserImageSrc] = useState("");
   const image_type = ["png", "jpeg", "jpg"];
 
-  const employeeApi = "http://localhost/photo";
+  const employeeApi = "http://10.128.0.177:9000/photo";
 
   useEffect(() => {
     const checkImage = () => {

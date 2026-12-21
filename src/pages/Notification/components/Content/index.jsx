@@ -12,14 +12,14 @@ const Content = ({ data, isTable = false, openModal }) => {
 
     if (type == "orrequest" || type == "orcancel")
       window.open(
-        "http://localhost/treasury/branch-official-receipt/" + userid,
+        "http://10.128.0.177:9000/treasury/#/branch-official-receipt/" + userid,
         "_blank",
       );
 
     if (type.includes("skip")) {
       const apptype = type.split("/");
       window.open(
-        "http://localhost/human-resource/tasks/skip-level-assessment/" +
+        "http://10.128.0.177:9000/human-resource/#/tasks/skip-level-assessment/" +
           apptype[1] +
           "/" +
           apptype[2],
@@ -30,7 +30,7 @@ const Content = ({ data, isTable = false, openModal }) => {
     if (type.includes("9box")) {
       const apptype = type.split("/");
       window.open(
-        "http://localhost/human-resource/tasks/9-box-tool-evaluator/" +
+        "http://10.128.0.177:9000/human-resource/#/tasks/9-box-tool-evaluator/" +
           apptype[1] +
           "/" +
           apptype[2],
@@ -45,31 +45,31 @@ const Content = ({ data, isTable = false, openModal }) => {
     if (type.includes("applicant")) {
       const apptype = type.split("/");
       window.open(
-        `http://localhost/human-resource/tasks/applicant-monitoring/${apptype[1]}/edit/${apptype[2]}/${apptype[3]}`,
+        `http://10.128.0.177:9000/human-resource/#/tasks/applicant-monitoring/${apptype[1]}/edit/${apptype[2]}/${apptype[3]}`,
         "_blank",
       );
     }
 
     if (type == "coe") {
-      window.open(`http://localhost/human-resource/login/${userid}`, "_blank");
+      window.open(`http://10.128.0.177:9000/human-resource/#/login/${userid}`, "_blank");
     }
 
     if (type == "empeval") {
       window.open(
-        `http://localhost/human-resource/tasks/evaluation-monitoring/page/${userid}`,
+        `http://10.128.0.177:9000/human-resource/#/tasks/evaluation-monitoring/page/${userid}`,
         "_blank",
       );
     }
 
     if (type == "crd_edit") {
       window.open(
-        `http://localhost/human-resource/others/crd-edit-approval/${userid}`,
+        `http://10.128.0.177:9000/human-resource/#/others/crd-edit-approval/${userid}`,
         "_blank",
       );
     }
     if (type == "staffsched") {
       window.open(
-        "http://localhost/human-resource/others/staff-schedule-approval/12/" +
+        "http://10.128.0.177:9000/human-resource/#/others/staff-schedule-approval/12/" +
           userid,
         "_blank",
       );
@@ -77,7 +77,7 @@ const Content = ({ data, isTable = false, openModal }) => {
     if (type.includes("stafftosupeval")) {
       const apptype = type.split("/");
       window.open(
-        "http://localhost/human-resource/tasks/staff-to-supervisor-assessment/" +
+        "http://10.128.0.177:9000/human-resource/#/tasks/staff-to-supervisor-assessment/" +
           apptype[1] +
           "/" +
           apptype[2],
@@ -87,7 +87,7 @@ const Content = ({ data, isTable = false, openModal }) => {
 
     if (type == "calamityenrollment") {
       window.open(
-        "http://localhost/human-resource/others/calamity-enrollment-approval/19/" +
+        "http://10.128.0.177:9000/human-resource/#/others/calamity-enrollment-approval/19/" +
           userid,
         "_blank",
       );
@@ -95,7 +95,7 @@ const Content = ({ data, isTable = false, openModal }) => {
 
     if (type == "susentry") {
       window.open(
-        "http://localhost/human-resource/others/suspension-entry-approval/9/" +
+        "http://10.128.0.177:9000/human-resource/#/others/suspension-entry-approval/9/" +
           userid,
         "_blank",
       );
@@ -103,7 +103,7 @@ const Content = ({ data, isTable = false, openModal }) => {
     if (type.includes("trainingeval")) {
       const apptype = type.split("/");
       window.open(
-        "http://localhost/human-resource/tasks/training-and-evaluation-assessment/" +
+        "http://10.128.0.177:9000/human-resource/#/tasks/training-and-evaluation-assessment/" +
           apptype[1] +
           "/" +
           apptype[2],
@@ -113,7 +113,7 @@ const Content = ({ data, isTable = false, openModal }) => {
     if (type.includes("event")) {
       const apptype = type.split("/");
       window.open(
-        "http://localhost/human-resource/tasks/event-evaluation-assessment/" +
+        "http://10.128.0.177:9000/human-resource/#/tasks/event-evaluation-assessment/" +
           apptype[1] +
           "/" +
           apptype[2],
@@ -123,7 +123,7 @@ const Content = ({ data, isTable = false, openModal }) => {
     if (type.includes("entryinterview")) {
       const apptype = type.split("/");
       window.open(
-        "http://localhost/human-resource/employee/entry-interview/" +
+        "http://10.128.0.177:9000/human-resource/#/employee/entry-interview/" +
           apptype[1] +
           "/" +
           apptype[2],
@@ -133,7 +133,7 @@ const Content = ({ data, isTable = false, openModal }) => {
     if (type.includes("exitinterview")) {
       const apptype = type.split("/");
       window.open(
-        "http://localhost/human-resource/employee/exit-interview/" +
+        "http://10.128.0.177:9000/human-resource/#/employee/exit-interview/" +
           apptype[1] +
           "/" +
           apptype[2],
@@ -142,28 +142,28 @@ const Content = ({ data, isTable = false, openModal }) => {
     }
     if (type == "refinalization") {
       window.open(
-        "http://localhost/human-resource/others/refinalization-request-approval/13/" +
+        "http://10.128.0.177:9000/human-resource/#/others/refinalization-request-approval/13/" +
           userid,
         "_blank",
       );
     }
     if (type == "leaverequest") {
       window.open(
-        "http://localhost/human-resource/others/leave-edit-requests-approval/17/" +
+        "http://10.128.0.177:9000/human-resource/#/others/leave-edit-requests-approval/17/" +
           userid,
         "_blank",
       );
     }
     if (type == "nonreportingemployee") {
       window.open(
-        "http://localhost/human-resource/others/non-reporting-employee-approval/17/" +
+        "http://10.128.0.177:9000/human-resource/#/others/non-reporting-employee-approval/17/" +
           userid,
         "_blank",
       );
     }
     if (type == "wair") {
       window.open(
-        "http://localhost/human-resource/reports/weekly-accomplishment-reports/" +
+        "http://10.128.0.177:9000/human-resource/#/reports/weekly-accomplishment-reports/" +
           userid,
         "_blank",
       );

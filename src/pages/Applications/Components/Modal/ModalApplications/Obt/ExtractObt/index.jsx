@@ -17,7 +17,7 @@ const ExtractObt = ({ startDate, endDate, handleCloseModal, emp_id }) => {
 
   const printOBT = async (recorno) => {
     await window.open(
-      `http://localhost/human-resource-api/api/reports/lvobotwfh-monitoring/print-filed-obt/${recorno}/${userid}`,
+      `http://10.128.0.177:9000/hr-rest-api/api/reports/lvobotwfh-monitoring/print-filed-obt/${recorno}/${userid}`,
       "OBT Form",
       "width=1200,height=800,status=1,toolbar=1,menubar=1",
     );

@@ -57,7 +57,7 @@ const FormObt = ({ closeModal }) => {
 
   const printOBT = async () => {
     await window.open(
-      `http://localhost/human-resource-api/api/reports/lvobotwfh-monitoring/print-filed-obt/${RecordNo}/${user?.EmpID}`,
+      `http://10.128.0.177:9000/hr-rest-api/api/reports/lvobotwfh-monitoring/print-filed-obt/${RecordNo}/${user?.EmpID}`,
       "OBT Form",
       "width=1200,height=800,status=1,toolbar=1,menubar=1",
     );

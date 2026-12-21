@@ -85,7 +85,7 @@ const usePayslip = () => {
 
         try {
           await window.open(
-            `http://localhost/human-resource-api/api/reports/payslip/print-individual/${dataPost.month}/${dataPost.year}/${dataPost.emp_id}/${dataPost.emp_id}/employee`,
+            `http://10.128.0.177:9000/hr-rest-api/api/reports/payslip/print-individual/${dataPost.month}/${dataPost.year}/${dataPost.emp_id}/${dataPost.emp_id}/employee`,
             "Payslip - " + dataPost.year,
             "width=1200,height=800,status=1,toolbar=1,menubar=1",
           );

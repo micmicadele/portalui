@@ -11,7 +11,7 @@ const ModalComment = ({ postData, openComment, setOpenComment }) => {
   const { username } = useParams();
   return (
     <Modal open={openComment} onClose={setOpenComment}>
-      <div className="bg-white max-w-[600px] w-full -mt-40 rounded-xl dark:bg-dark dark:text-dark ">
+      <div className="bg-white max-w-[600px] w-full max-h-[90vh] overflow-y-auto rounded-xl dark:bg-dark dark:text-dark ">
         <CloseModal close={() => setOpenComment(false)} />
         <div className="py-2 px-8">
           <div className="flex w-full">

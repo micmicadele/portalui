@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 
 import peoplehub from "@assets/programs/new-logos/peoplehub.jpg";
 import pillar from "@assets/programs/new-logos/pillar.jpg";
@@ -19,63 +19,63 @@ const List = () => {
     {
       id: 1,
       name: "PeopleHub",
-      link: "http://localhost/human-resource/login/" + userID,
+      link: "http://10.128.0.177:9000/human-resource/#/login/" + userID,
       desc: "Human Resources Information System",
       logo: peoplehub,
     },
     {
       id: 2,
       name: "PayWise",
-      link: "http://localhost/payroll/login/" + userID,
+      link: "http://10.128.0.177:9000/payroll/#/login/" + userID,
       desc: "Payroll",
       logo: paywise,
     },
     {
       id: 3,
       name: "Pillar",
-      link: "http://localhost/admin/login/" + userID,
+      link: "http://" + window.location.host + "/admin/login/" + userID,
       desc: "Admin & Operations",
       logo: pillar,
     },
     {
       id: 4,
       name: "PeakTrack",
-      link: "http://localhost/sales/marketing/user/" + userID,
+      link: "http://" + window.location.host + "/sales/marketing/user/" + userID,
       desc: "Sales & Agent Production Monitoring",
       logo: peaktrack,
     },
     {
       id: 5,
       name: "BuildTrack",
-      link: "http://localhost/engineering/user/" + userID,
+      link: "http://" + window.location.host + "/engineering/user/" + userID,
       desc: "Project Management System",
       logo: buildtrack,
     },
     {
       id: 6,
       name: "Flow",
-      link: "http://localhost/treasury/user/" + userID,
+      link: "http://10.128.0.177:9000/treasury/#/user/" + userID,
       desc: "Treasury Department",
       logo: flow,
     },
     {
       id: 7,
       name: "FinSight",
-      link: "http://localhost/finance/user/" + userID,
+      link: "http://10.128.0.177:9000/finance/#/user/" + userID,
       desc: "Central Financial Reporting Portal",
       logo: finsight,
     },
     {
       id: 8,
       name: "LexCentral",
-      link: "http://localhost/legal/user/" + userID,
+      link: "http://" + window.location.host + "/legal/user/" + userID,
       desc: "Central Legal Document Archiving & Transmittal",
       logo: lexcentral,
     },
     {
       id: 9,
       name: "Complisys",
-      link: "http://localhost/budgetcompliance/user/" + userID,
+      link: "http://" + window.location.host + "/budgetcompliance/user/" + userID,
       desc: "Compliance Management System",
       logo: complisys,
     },
@@ -83,9 +83,10 @@ const List = () => {
 
   return (
     <>
-      <ProgramList programs={programs} desc="OFFICE SYSTEM" />
+      <ProgramList programs={programs.filter((p) => [1, 2, 6].includes(p.id))} desc="OFFICE SYSTEM" />
     </>
   );
 };
 
 export default List;
+
